@@ -8,13 +8,6 @@ namespace Autofac.Multitenant.Test;
 public class ConfigurationActionBuilderTests
 {
     [Fact]
-    public void Build_NoActionsRegistered()
-    {
-        var builder = new ConfigurationActionBuilder();
-        Assert.NotNull(builder.Build());
-    }
-
-    [Fact]
     public void Build_MultipleActionsRegistered()
     {
         var builder = new ConfigurationActionBuilder
@@ -30,6 +23,13 @@ public class ConfigurationActionBuilderTests
             Assert.IsType<StubDependency1Impl1>(scope.Resolve<IStubDependency1>());
             Assert.IsType<StubDependency2Impl1>(scope.Resolve<IStubDependency2>());
         }
+    }
+
+    [Fact]
+    public void Build_NoActionsRegistered()
+    {
+        var builder = new ConfigurationActionBuilder();
+        Assert.NotNull(builder.Build());
     }
 
     [Fact]

@@ -8,29 +8,6 @@ namespace Autofac.Multitenant.Specification.Test;
 public class InstancePerTenantTests
 {
     [Fact]
-    public void SharesInstanceWithinTenantOnly()
-    {
-        var strategy = new StubTenantIdentificationStrategy()
-        {
-            TenantId = "tenant1",
-        };
-        var builder = new ContainerBuilder();
-        builder.RegisterType<StubDependency1Impl1>().As<IStubDependency1>().InstancePerTenant();
-        using var mtc = new MultitenantContainer(strategy, builder.Build());
-
-        // Two resolutions for a single tenant
-        var dep1 = mtc.Resolve<IStubDependency1>();
-        var dep2 = mtc.Resolve<IStubDependency1>();
-
-        // One resolution for a different tenant
-        strategy.TenantId = "tenant2";
-        var dep3 = mtc.Resolve<IStubDependency1>();
-
-        Assert.Same(dep1, dep2);
-        Assert.NotSame(dep1, dep3);
-    }
-
-    [Fact]
     public void RootRegistrationGetsPerTenantDependencies()
     {
         var strategy = new StubTenantIdentificationStrategy()
@@ -55,5 +32,28 @@ public class InstancePerTenantTests
         Assert.NotSame(dep1, dep3);
         Assert.Same(dep1.Dependency, dep2.Dependency);
         Assert.NotSame(dep1.Dependency, dep3.Dependency);
+    }
+
+    [Fact]
+    public void SharesInstanceWithinTenantOnly()
+    {
+        var strategy = new StubTenantIdentificationStrategy()
+        {
+            TenantId = "tenant1",
+        };
+        var builder = new ContainerBuilder();
+        builder.RegisterType<StubDependency1Impl1>().As<IStubDependency1>().InstancePerTenant();
+        using var mtc = new MultitenantContainer(strategy, builder.Build());
+
+        // Two resolutions for a single tenant
+        var dep1 = mtc.Resolve<IStubDependency1>();
+        var dep2 = mtc.Resolve<IStubDependency1>();
+
+        // One resolution for a different tenant
+        strategy.TenantId = "tenant2";
+        var dep3 = mtc.Resolve<IStubDependency1>();
+
+        Assert.Same(dep1, dep2);
+        Assert.NotSame(dep1, dep3);
     }
 }

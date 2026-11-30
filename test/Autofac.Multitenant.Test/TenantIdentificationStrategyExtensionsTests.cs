@@ -8,13 +8,10 @@ namespace Autofac.Multitenant.Test;
 public class TenantIdentificationStrategyExtensionsTests
 {
     [Fact]
-    public void IdentifyTenant_TenantIdWrongType()
+    public void IdentifyTenant_NullStrategy()
     {
-        var strategy = new StubTenantIdentificationStrategy
-        {
-            TenantId = Guid.NewGuid(),
-        };
-        Assert.Throws<InvalidCastException>(() => strategy.IdentifyTenant<int>());
+        ITenantIdentificationStrategy strategy = null!;
+        Assert.Throws<ArgumentNullException>(() => strategy.IdentifyTenant<Guid>());
     }
 
     [Fact]
@@ -28,13 +25,6 @@ public class TenantIdentificationStrategyExtensionsTests
     }
 
     [Fact]
-    public void IdentifyTenant_NullStrategy()
-    {
-        ITenantIdentificationStrategy strategy = null!;
-        Assert.Throws<ArgumentNullException>(() => strategy.IdentifyTenant<Guid>());
-    }
-
-    [Fact]
     public void IdentifyTenant_TenantIdMatchesType()
     {
         var expected = Guid.NewGuid();
@@ -43,5 +33,15 @@ public class TenantIdentificationStrategyExtensionsTests
             TenantId = expected,
         };
         Assert.Equal(expected, strategy.IdentifyTenant<Guid>());
+    }
+
+    [Fact]
+    public void IdentifyTenant_TenantIdWrongType()
+    {
+        var strategy = new StubTenantIdentificationStrategy
+        {
+            TenantId = Guid.NewGuid(),
+        };
+        Assert.Throws<InvalidCastException>(() => strategy.IdentifyTenant<int>());
     }
 }
