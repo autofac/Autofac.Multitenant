@@ -11,6 +11,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Autofac.Multitenant", "src\
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Autofac.Multitenant.Test", "test\Autofac.Multitenant.Test\Autofac.Multitenant.Test.csproj", "{B2481FC3-675B-45F4-B785-CE1E1F0AA8B3}"
 EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Autofac.Multitenant.Specification.Test", "test\Autofac.Multitenant.Specification.Test\Autofac.Multitenant.Specification.Test.csproj", "{BA2F6FE0-2740-5ED2-AD5D-7EA81B870A87}"
+EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "build", "build", "{C52CD612-DF58-4C64-BBF3-194BB3F92B1F}"
 	ProjectSection(SolutionItems) = preProject
 		build\CodeAnalysisDictionary.xml = build\CodeAnalysisDictionary.xml
@@ -42,6 +44,10 @@ Global
 		{B2481FC3-675B-45F4-B785-CE1E1F0AA8B3}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{B2481FC3-675B-45F4-B785-CE1E1F0AA8B3}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{B2481FC3-675B-45F4-B785-CE1E1F0AA8B3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BA2F6FE0-2740-5ED2-AD5D-7EA81B870A87}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BA2F6FE0-2740-5ED2-AD5D-7EA81B870A87}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BA2F6FE0-2740-5ED2-AD5D-7EA81B870A87}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BA2F6FE0-2740-5ED2-AD5D-7EA81B870A87}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -49,5 +55,6 @@ Global
 	GlobalSection(NestedProjects) = preSolution
 		{7D4B873A-C3A8-40C6-BEAE-8BCB9F3A45D3} = {D74112AD-C85D-478D-9821-63FB241AF053}
 		{B2481FC3-675B-45F4-B785-CE1E1F0AA8B3} = {E248F049-CE16-456B-8141-741595D3DBA9}
+		{BA2F6FE0-2740-5ED2-AD5D-7EA81B870A87} = {E248F049-CE16-456B-8141-741595D3DBA9}
 	EndGlobalSection
 EndGlobal

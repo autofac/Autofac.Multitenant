@@ -1,7 +1,7 @@
 ﻿// Copyright (c) Autofac Project. All rights reserved.
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
-namespace Autofac.Multitenant.Test.Stubs;
+namespace Autofac.Multitenant.Specification.Test.Stubs;
 
 public sealed class StubDisposableDependency : IDisposable
 {
