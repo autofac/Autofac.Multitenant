@@ -5,10 +5,10 @@ using Autofac.Multitenant.Test.Stubs;
 
 namespace Autofac.Multitenant.Test;
 
-public class TenantIdentificationStrategyExtensionsFixture
+public class TenantIdentificationStrategyExtensionsTests
 {
     [Fact]
-    public void IdentifyTenant_FailedConversion()
+    public void IdentifyTenant_TenantIdWrongType()
     {
         var strategy = new StubTenantIdentificationStrategy
         {
@@ -18,7 +18,7 @@ public class TenantIdentificationStrategyExtensionsFixture
     }
 
     [Fact]
-    public void IdentifyTenant_FailedRetrieval()
+    public void IdentifyTenant_StrategyCannotIdentify()
     {
         var strategy = new StubTenantIdentificationStrategy
         {
@@ -35,7 +35,7 @@ public class TenantIdentificationStrategyExtensionsFixture
     }
 
     [Fact]
-    public void IdentifyTenant_SuccessfulRetrieval()
+    public void IdentifyTenant_TenantIdMatchesType()
     {
         var expected = Guid.NewGuid();
         var strategy = new StubTenantIdentificationStrategy

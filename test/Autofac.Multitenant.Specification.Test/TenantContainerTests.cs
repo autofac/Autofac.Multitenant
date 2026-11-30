@@ -5,10 +5,10 @@ using Autofac.Multitenant.Specification.Test.Stubs;
 
 namespace Autofac.Multitenant.Specification.Test;
 
-public class MultitenantContainerFixture
+public class TenantContainerTests
 {
     [Fact]
-    public void BeginLifetimeScope_ChildScopeCanBeConfigured()
+    public void ChildScopeCanBeConfigured()
     {
         var strategy = new StubTenantIdentificationStrategy()
         {
@@ -24,7 +24,7 @@ public class MultitenantContainerFixture
     }
 
     [Fact]
-    public void BeginLifetimeScope_ChildScopeCanBeConfiguredAndTagged()
+    public void ChildScopeCanBeConfiguredAndTagged()
     {
         var strategy = new StubTenantIdentificationStrategy()
         {
@@ -41,7 +41,7 @@ public class MultitenantContainerFixture
     }
 
     [Fact]
-    public void BeginLifetimeScope_ChildScopeCanBeTagged()
+    public void ChildScopeCanBeTagged()
     {
         var strategy = new StubTenantIdentificationStrategy()
         {
@@ -55,7 +55,7 @@ public class MultitenantContainerFixture
     }
 
     [Fact]
-    public void BeginLifetimeScope_CreatesLifetimeScopeForCurrentTenant()
+    public void ChildScopeIsSeparateFromCurrentTenantScope()
     {
         var strategy = new StubTenantIdentificationStrategy()
         {
@@ -73,7 +73,7 @@ public class MultitenantContainerFixture
     }
 
     [Fact]
-    public void Dispose_DisposesTenantLifetimeScopes()
+    public void DisposingContainerDisposesTenantScopes()
     {
         using var appDependency = new StubDisposableDependency();
         using var tenantDependency = new StubDisposableDependency();
@@ -96,7 +96,7 @@ public class MultitenantContainerFixture
     }
 
     [Fact]
-    public void Resolve_ApplicationLevelSingleton()
+    public void ApplicationLevelSingletonSharedAcrossTenants()
     {
         var builder = new ContainerBuilder();
         builder.RegisterType<StubDependency1Impl1>().As<IStubDependency1>().SingleInstance();
@@ -119,7 +119,7 @@ public class MultitenantContainerFixture
     }
 
     [Fact]
-    public void Resolve_DefaultTenantFallbackToApplicationContainer()
+    public void DefaultTenantFallsBackToApplicationContainer()
     {
         var builder = new ContainerBuilder();
         builder.RegisterType<StubDependency1Impl1>().As<IStubDependency1>();
@@ -132,7 +132,7 @@ public class MultitenantContainerFixture
     }
 
     [Fact]
-    public void Resolve_ResolvesDefaultTenantSpecificRegistrations()
+    public void ResolvesDefaultTenantSpecificRegistrations()
     {
         var builder = new ContainerBuilder();
         builder.RegisterType<StubDependency1Impl1>().As<IStubDependency1>();
@@ -150,7 +150,7 @@ public class MultitenantContainerFixture
     }
 
     [Fact]
-    public void Resolve_ResolvesTenantSpecificRegistrations()
+    public void ResolvesTenantSpecificRegistrations()
     {
         var builder = new ContainerBuilder();
         builder.RegisterType<StubDependency1Impl1>().As<IStubDependency1>();
@@ -168,7 +168,7 @@ public class MultitenantContainerFixture
     }
 
     [Fact]
-    public void Resolve_TenantFallbackToApplicationContainer()
+    public void TenantFallsBackToApplicationContainer()
     {
         var builder = new ContainerBuilder();
         builder.RegisterType<StubDependency1Impl1>().As<IStubDependency1>();
@@ -181,7 +181,7 @@ public class MultitenantContainerFixture
     }
 
     [Fact]
-    public void Resolve_TenantLevelSingleton()
+    public void TenantLevelSingletonSharedWithinTenantOnly()
     {
         var builder = new ContainerBuilder();
         builder.RegisterType<StubDependency1Impl1>().As<IStubDependency1>().SingleInstance();
@@ -214,7 +214,7 @@ public class MultitenantContainerFixture
     }
 
     [Fact]
-    public void RemoveTenant_ShowFallback()
+    public void RemovedTenantFallsBackToApplicationRegistration()
     {
         var strategy = new StubTenantIdentificationStrategy()
         {
@@ -231,7 +231,7 @@ public class MultitenantContainerFixture
     }
 
     [Fact]
-    public async Task RemoveTenantAsync_ShowFallback()
+    public async Task RemovedTenantAsyncFallsBackToApplicationRegistration()
     {
         var strategy = new StubTenantIdentificationStrategy()
         {
@@ -248,7 +248,7 @@ public class MultitenantContainerFixture
     }
 
     [Fact]
-    public void RemoveTenant_ShowDisposal()
+    public void RemovedTenantScopeIsDisposed()
     {
         var strategy = new StubTenantIdentificationStrategy()
         {
@@ -265,7 +265,7 @@ public class MultitenantContainerFixture
     }
 
     [Fact]
-    public async Task RemoveTenantAsync_ShowDisposal()
+    public async Task RemovedTenantAsyncScopeIsDisposed()
     {
         var strategy = new StubTenantIdentificationStrategy()
         {
@@ -282,7 +282,7 @@ public class MultitenantContainerFixture
     }
 
     [Fact]
-    public void RemoveTenant_ConfigureAfterRemove()
+    public void TenantCanBeConfiguredAfterRemoval()
     {
         var strategy = new StubTenantIdentificationStrategy()
         {
@@ -301,7 +301,7 @@ public class MultitenantContainerFixture
     }
 
     [Fact]
-    public async Task RemoveTenantAsync_ConfigureAfterRemove()
+    public async Task TenantCanBeConfiguredAfterRemovalAsync()
     {
         var strategy = new StubTenantIdentificationStrategy()
         {
@@ -320,7 +320,7 @@ public class MultitenantContainerFixture
     }
 
     [Fact]
-    public void RemoveTenant_TenantSingleton()
+    public void RemovedTenantDisposesSingleton()
     {
         var strategy = new StubTenantIdentificationStrategy()
         {
@@ -336,7 +336,7 @@ public class MultitenantContainerFixture
     }
 
     [Fact]
-    public async Task RemoveTenantAsync_TenantSingleton()
+    public async Task RemovedTenantAsyncDisposesSingleton()
     {
         var strategy = new StubTenantIdentificationStrategy()
         {
@@ -352,7 +352,7 @@ public class MultitenantContainerFixture
     }
 
     [Fact]
-    public void RemoveTenant_ReturnsFalseWhenNotPresent()
+    public void RemoveTenantReturnsFalseWhenTenantNotPresent()
     {
         var strategy = new StubTenantIdentificationStrategy()
         {
@@ -367,7 +367,7 @@ public class MultitenantContainerFixture
     }
 
     [Fact]
-    public async Task RemoveTenantAsync_ReturnsFalseWhenNotPresent()
+    public async Task RemoveTenantAsyncReturnsFalseWhenTenantNotPresent()
     {
         var strategy = new StubTenantIdentificationStrategy()
         {
@@ -382,7 +382,7 @@ public class MultitenantContainerFixture
     }
 
     [Fact]
-    public void ReconfigureTenant_Reconfigure()
+    public void ReconfiguredTenantResolvesNewRegistration()
     {
         var strategy = new StubTenantIdentificationStrategy()
         {
@@ -398,7 +398,7 @@ public class MultitenantContainerFixture
     }
 
     [Fact]
-    public async Task ReconfigureTenantAsync_Reconfigure()
+    public async Task ReconfiguredTenantAsyncResolvesNewRegistration()
     {
         var strategy = new StubTenantIdentificationStrategy()
         {
@@ -414,7 +414,7 @@ public class MultitenantContainerFixture
     }
 
     [Fact]
-    public void ReconfigureTenant_ReconfigureSingleton()
+    public void ReconfiguredTenantReplacesSingleton()
     {
         var strategy = new StubTenantIdentificationStrategy()
         {
@@ -430,7 +430,7 @@ public class MultitenantContainerFixture
     }
 
     [Fact]
-    public async Task ReconfigureTenantAsync_ReconfigureSingleton()
+    public async Task ReconfiguredTenantAsyncReplacesSingleton()
     {
         var strategy = new StubTenantIdentificationStrategy()
         {
@@ -446,7 +446,7 @@ public class MultitenantContainerFixture
     }
 
     [Fact]
-    public void ReconfigureTenant_AddLifetimeScope()
+    public void ReconfiguredTenantAfterRemovalResolvesNewRegistration()
     {
         var builder = new ContainerBuilder();
         var strategy = new StubTenantIdentificationStrategy()
@@ -465,7 +465,7 @@ public class MultitenantContainerFixture
     }
 
     [Fact]
-    public async Task ReconfigureTenantAsync_AddLifetimeScope()
+    public async Task ReconfiguredTenantAsyncAfterRemovalResolvesNewRegistration()
     {
         var builder = new ContainerBuilder();
         var strategy = new StubTenantIdentificationStrategy()
@@ -484,7 +484,7 @@ public class MultitenantContainerFixture
     }
 
     [Fact]
-    public void ClearTenants_EnsureRegisteredTenantsCountIsZero()
+    public void ClearTenantsRemovesAllTenants()
     {
         var strategy = new StubTenantIdentificationStrategy()
         {
@@ -503,7 +503,7 @@ public class MultitenantContainerFixture
     }
 
     [Fact]
-    public async Task ClearTenantsAsync_EnsureRegisteredTenantsCountIsZero()
+    public async Task ClearTenantsAsyncRemovesAllTenants()
     {
         var strategy = new StubTenantIdentificationStrategy()
         {
@@ -522,7 +522,7 @@ public class MultitenantContainerFixture
     }
 
     [Fact]
-    public void ClearTenants_ShowFallback()
+    public void ClearedTenantsFallBackToApplicationRegistration()
     {
         var strategy = new StubTenantIdentificationStrategy()
         {
@@ -546,7 +546,7 @@ public class MultitenantContainerFixture
     }
 
     [Fact]
-    public async Task ClearTenantsAsync_ShowFallback()
+    public async Task ClearedTenantsAsyncFallBackToApplicationRegistration()
     {
         var strategy = new StubTenantIdentificationStrategy()
         {
@@ -570,7 +570,7 @@ public class MultitenantContainerFixture
     }
 
     [Fact]
-    public void ClearTenants_ShowDisposal()
+    public void ClearedTenantScopesAreDisposed()
     {
         var strategy = new StubTenantIdentificationStrategy()
         {
@@ -597,7 +597,7 @@ public class MultitenantContainerFixture
     }
 
     [Fact]
-    public async Task ClearTenantsAsync_ShowDisposal()
+    public async Task ClearedTenantAsyncScopesAreDisposed()
     {
         var strategy = new StubTenantIdentificationStrategy()
         {
@@ -624,7 +624,7 @@ public class MultitenantContainerFixture
     }
 
     [Fact]
-    public void ClearTenants_ConfigureAfterClearing()
+    public void TenantsCanBeConfiguredAfterClearing()
     {
         var strategy = new StubTenantIdentificationStrategy()
         {
@@ -651,7 +651,7 @@ public class MultitenantContainerFixture
     }
 
     [Fact]
-    public async Task ClearTenantsAsync_ConfigureAfterClearing()
+    public async Task TenantsCanBeConfiguredAfterClearingAsync()
     {
         var strategy = new StubTenantIdentificationStrategy()
         {
@@ -678,7 +678,7 @@ public class MultitenantContainerFixture
     }
 
     [Fact]
-    public void ClearTenants_TenantSingleton()
+    public void ClearedTenantsDisposeSingletons()
     {
         var strategy = new StubTenantIdentificationStrategy()
         {
@@ -706,7 +706,7 @@ public class MultitenantContainerFixture
     }
 
     [Fact]
-    public async Task ClearTenantsAsync_TenantSingleton()
+    public async Task ClearedTenantsAsyncDisposeSingletons()
     {
         var strategy = new StubTenantIdentificationStrategy()
         {
@@ -734,7 +734,7 @@ public class MultitenantContainerFixture
     }
 
     [Fact]
-    public async Task MultitenantContainer_AsyncDispose()
+    public async Task AsyncDisposalCompletesWithoutError()
     {
         var strategy = new StubTenantIdentificationStrategy()
         {

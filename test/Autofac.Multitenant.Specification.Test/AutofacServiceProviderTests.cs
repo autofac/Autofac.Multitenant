@@ -7,10 +7,10 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace Autofac.Multitenant.Specification.Test;
 
-public class ServiceProviderFixture
+public class AutofacServiceProviderTests
 {
     [Fact]
-    public void GetService_ApplicationLevelSingleton()
+    public void ApplicationLevelSingletonSharedAcrossTenants()
     {
         var services = new ServiceCollection();
         services.AddSingleton<IStubDependency1, StubDependency1Impl1>();
@@ -39,7 +39,7 @@ public class ServiceProviderFixture
     }
 
     [Fact]
-    public void GetService_ResolvesTenantSpecificRegistrations()
+    public void ResolvesTenantSpecificRegistrations()
     {
         var services = new ServiceCollection();
         services.AddSingleton<IStubDependency1, StubDependency1Impl1>();
@@ -63,7 +63,7 @@ public class ServiceProviderFixture
     }
 
     [Fact]
-    public void GetService_TenantFallbackToApplicationContainer()
+    public void TenantFallsBackToApplicationContainer()
     {
         var services = new ServiceCollection();
         services.AddSingleton<IStubDependency1, StubDependency1Impl1>();

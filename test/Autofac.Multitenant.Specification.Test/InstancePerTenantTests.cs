@@ -5,10 +5,10 @@ using Autofac.Multitenant.Specification.Test.Stubs;
 
 namespace Autofac.Multitenant.Specification.Test;
 
-public class RegistrationExtensionsFixture
+public class InstancePerTenantTests
 {
     [Fact]
-    public void InstancePerTenant_RespectsLifetimeScope()
+    public void SharesInstanceWithinTenantOnly()
     {
         var strategy = new StubTenantIdentificationStrategy()
         {
@@ -31,7 +31,7 @@ public class RegistrationExtensionsFixture
     }
 
     [Fact]
-    public void InstancePerTenant_RootAndPerTenantDependencies()
+    public void RootRegistrationGetsPerTenantDependencies()
     {
         var strategy = new StubTenantIdentificationStrategy()
         {

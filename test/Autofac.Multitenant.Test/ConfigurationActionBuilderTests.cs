@@ -5,7 +5,7 @@ using Autofac.Multitenant.Test.Stubs;
 
 namespace Autofac.Multitenant.Test;
 
-public class ConfigurationActionBuilderFixture
+public class ConfigurationActionBuilderTests
 {
     [Fact]
     public void Build_NoActionsRegistered()

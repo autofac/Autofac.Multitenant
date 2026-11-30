@@ -10,7 +10,7 @@ namespace Autofac.Multitenant.Test;
 public class MultitenantContainerTests
 {
     [Fact]
-    public void ComponentRegistry_ReturnsRegistryFromCurrentTenantLifetimeScope()
+    public void ComponentRegistry_CurrentTenantScope()
     {
         var strategy = new StubTenantIdentificationStrategy()
         {
@@ -22,7 +22,7 @@ public class MultitenantContainerTests
     }
 
     [Fact]
-    public void ConfigureTenant_DoesNotAllowMultipleSubsequentRegistrationsForDefaultTenant()
+    public void ConfigureTenant_DefaultTenantAlreadyConfigured()
     {
         var builder = new ContainerBuilder();
         builder.RegisterType<StubDependency1Impl1>().As<IStubDependency1>();
@@ -36,7 +36,7 @@ public class MultitenantContainerTests
     }
 
     [Fact]
-    public void ConfigureTenant_DoesNotAllowMultipleSubsequentRegistrationsForOneTenant()
+    public void ConfigureTenant_AlreadyConfigured()
     {
         var builder = new ContainerBuilder();
         builder.RegisterType<StubDependency1Impl1>().As<IStubDependency1>();
@@ -50,7 +50,7 @@ public class MultitenantContainerTests
     }
 
     [Fact]
-    public void ConfigureTenant_RequiresConfiguration()
+    public void ConfigureTenant_NullConfiguration()
     {
         var builder = new ContainerBuilder();
         var strategy = new StubTenantIdentificationStrategy()
@@ -62,7 +62,7 @@ public class MultitenantContainerTests
     }
 
     [Fact]
-    public void ConfigureTenant_ThrowsAfterDisposal()
+    public void ConfigureTenant_AfterDisposal()
     {
         var builder = new ContainerBuilder();
         var strategy = new StubTenantIdentificationStrategy()
@@ -87,7 +87,7 @@ public class MultitenantContainerTests
     }
 
     [Fact]
-    public void Ctor_SetsProperties()
+    public void Ctor_ValidArguments()
     {
         var container = new ContainerBuilder().Build();
         var strategy = new StubTenantIdentificationStrategy();
@@ -97,7 +97,7 @@ public class MultitenantContainerTests
     }
 
     [Fact]
-    public void Disposer_ReturnsRegistryFromCurrentTenantLifetimeScope()
+    public void Disposer_CurrentTenantScope()
     {
         var strategy = new StubTenantIdentificationStrategy()
         {
@@ -109,7 +109,7 @@ public class MultitenantContainerTests
     }
 
     [Fact]
-    public void GetCurrentTenantScope_ChangesByContext()
+    public void GetCurrentTenantScope_TenantIdChanges()
     {
         var strategy = new StubTenantIdentificationStrategy()
         {
@@ -126,7 +126,7 @@ public class MultitenantContainerTests
     }
 
     [Fact]
-    public void GetCurrentTenantScope_TenantFound()
+    public void GetCurrentTenantScope_TenantIdentified()
     {
         var strategy = new StubTenantIdentificationStrategy()
         {
@@ -139,7 +139,7 @@ public class MultitenantContainerTests
     }
 
     [Fact]
-    public void GetCurrentTenantScope_TenantNotFound()
+    public void GetCurrentTenantScope_TenantNotIdentified()
     {
         var strategy = new StubTenantIdentificationStrategy()
         {
@@ -153,7 +153,7 @@ public class MultitenantContainerTests
     }
 
     [Fact]
-    public void GetTenantScope_NullIsDefaultTenant()
+    public void GetTenantScope_NullTenantId()
     {
         var strategy = new StubTenantIdentificationStrategy()
         {
@@ -166,7 +166,7 @@ public class MultitenantContainerTests
     }
 
     [Fact]
-    public void GetTenantScope_GetsTenantScopeForConfiguredTenant()
+    public void GetTenantScope_ConfiguredTenant()
     {
         var strategy = new StubTenantIdentificationStrategy()
         {
@@ -180,7 +180,7 @@ public class MultitenantContainerTests
     }
 
     [Fact]
-    public void GetTenantScope_GetsTenantScopeForUnconfiguredTenant()
+    public void GetTenantScope_UnconfiguredTenant()
     {
         var strategy = new StubTenantIdentificationStrategy()
         {
@@ -193,7 +193,7 @@ public class MultitenantContainerTests
     }
 
     [Fact]
-    public void GetTenantScope_SubsequentRetrievalsGetTheSameLifetimeScope()
+    public void GetTenantScope_RepeatedRetrieval()
     {
         var strategy = new StubTenantIdentificationStrategy()
         {
@@ -207,7 +207,7 @@ public class MultitenantContainerTests
     }
 
     [Fact]
-    public void Tag_ReturnsRegistryFromCurrentTenantLifetimeScope()
+    public void Tag_CurrentTenantScope()
     {
         var strategy = new StubTenantIdentificationStrategy()
         {
@@ -244,7 +244,7 @@ public class MultitenantContainerTests
     }
 
     [Fact]
-    public void TenantIsConfigured_DefaultConfigures()
+    public void TenantIsConfigured_ScopeRetrieved()
     {
         var strategy = new StubTenantIdentificationStrategy()
         {
@@ -257,7 +257,7 @@ public class MultitenantContainerTests
     }
 
     [Fact]
-    public void RemoveTenant_ConfigureAfterRemoveFailCaseDemo()
+    public void ConfigureTenant_ScopeExistsAfterRemoveTenant()
     {
         var strategy = new StubTenantIdentificationStrategy()
         {
@@ -277,7 +277,7 @@ public class MultitenantContainerTests
     }
 
     [Fact]
-    public async Task RemoveTenantAsync_ConfigureAfterRemoveFailCaseDemo()
+    public async Task ConfigureTenant_ScopeExistsAfterRemoveTenantAsync()
     {
         var strategy = new StubTenantIdentificationStrategy()
         {
@@ -297,7 +297,7 @@ public class MultitenantContainerTests
     }
 
     [Fact]
-    public void ReconfigureTenant_RequiresConfiguration()
+    public void ReconfigureTenant_NullConfiguration()
     {
         var builder = new ContainerBuilder();
         var strategy = new StubTenantIdentificationStrategy()
@@ -311,7 +311,7 @@ public class MultitenantContainerTests
     }
 
     [Fact]
-    public async Task ReconfigureTenantAsync_RequiresConfiguration()
+    public async Task ReconfigureTenantAsync_NullConfiguration()
     {
         var builder = new ContainerBuilder();
         var strategy = new StubTenantIdentificationStrategy()
@@ -325,7 +325,7 @@ public class MultitenantContainerTests
     }
 
     [Fact]
-    public void ReconfigureTenant_ThrowsAfterDisposal()
+    public void ReconfigureTenant_AfterDisposal()
     {
         var builder = new ContainerBuilder();
         var strategy = new StubTenantIdentificationStrategy()
@@ -338,7 +338,7 @@ public class MultitenantContainerTests
     }
 
     [Fact]
-    public async Task ReconfigureTenantAsync_ThrowsAfterDisposal()
+    public async Task ReconfigureTenantAsync_AfterDisposal()
     {
         var builder = new ContainerBuilder();
         var strategy = new StubTenantIdentificationStrategy()
@@ -351,7 +351,7 @@ public class MultitenantContainerTests
     }
 
     [Fact]
-    public void GetTenants_CheckRegistered()
+    public void GetTenants_MultipleTenantsConfigured()
     {
         var strategy = new StubTenantIdentificationStrategy()
         {
@@ -374,7 +374,7 @@ public class MultitenantContainerTests
     }
 
     [Fact]
-    public void ClearTenants_ConfigureAfterClearingFailCaseDemo()
+    public void ConfigureTenant_ScopeExistsAfterClearTenants()
     {
         var strategy = new StubTenantIdentificationStrategy()
         {
@@ -405,7 +405,7 @@ public class MultitenantContainerTests
     }
 
     [Fact]
-    public async Task ClearTenantsAsync_ConfigureAfterClearingFailCaseDemo()
+    public async Task ConfigureTenant_ScopeExistsAfterClearTenantsAsync()
     {
         var strategy = new StubTenantIdentificationStrategy()
         {
@@ -436,7 +436,7 @@ public class MultitenantContainerTests
     }
 
     [Fact]
-    public void MultitenantContainer_DiagnosticSourceNotNull()
+    public void DiagnosticSource_ApplicationContainer()
     {
         var strategy = new StubTenantIdentificationStrategy()
         {
@@ -449,7 +449,7 @@ public class MultitenantContainerTests
     }
 
     [Fact]
-    public void ResolveOperationBeginning_FiresWhenResolving()
+    public void ResolveOperationBeginning_ResolveInTenantScope()
     {
         var strategy = new StubTenantIdentificationStrategy()
         {
@@ -465,7 +465,7 @@ public class MultitenantContainerTests
     }
 
     [Fact]
-    public void ChildLifetimeScopeBeginning_FiresWhenChildScopeIsCreated()
+    public void ChildLifetimeScopeBeginning_ChildScopeInTenantScope()
     {
         var strategy = new StubTenantIdentificationStrategy()
         {
@@ -481,7 +481,7 @@ public class MultitenantContainerTests
     }
 
     [Fact]
-    public void CurrentScopeEnding_FiresWhenScopeDisposed()
+    public void CurrentScopeEnding_RemoveTenant()
     {
         var strategy = new StubTenantIdentificationStrategy()
         {
