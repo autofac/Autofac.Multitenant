@@ -2,10 +2,10 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 using Autofac.Extensions.DependencyInjection;
-using Autofac.Multitenant.AspNetCore.Test.Stubs;
+using Autofac.Multitenant.Test.Stubs;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace Autofac.Multitenant.AspNetCore.Test;
+namespace Autofac.Multitenant.Test;
 
 public class ServiceProviderFixture
 {
