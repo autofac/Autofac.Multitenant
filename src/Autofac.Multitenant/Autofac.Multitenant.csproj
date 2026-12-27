@@ -2,7 +2,7 @@
   <PropertyGroup>
     <!-- Assembly metadata -->
     <AssemblyName>Autofac.Multitenant</AssemblyName>
-    <AssemblyTitle>Autofac.Extensions.DependencyInjection</AssemblyTitle>
+    <AssemblyTitle>Autofac.Multitenant</AssemblyTitle>
     <Description>Autofac.Multitenant</Description>
     <Copyright>Copyright © 2015 Autofac Contributors</Copyright>
     <Authors>Autofac Contributors</Authors>
